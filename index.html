@@ -75,6 +75,7 @@ h2+textarea{min-height:150px;line-height:2.2;border:1px solid var(--gold);box-sh
 .p{background:linear-gradient(160deg,#18352dcc,#0f221dcc)}
 .p.win{background:radial-gradient(circle at 50% 30%,#3a5a3cdd,#0f221ddd 75%)}
 .about,textarea,h2+textarea{background:#10251fcc}
+input.s{display:block;width:100%;direction:ltr;text-align:center!important;text-align-last:center;-webkit-appearance:none;appearance:none}
 </style>
 </head>
 <body>
@@ -150,7 +151,7 @@ $('notes').oninput=e=>edit('meta','notes',e.target.value);
 ids.forEach(k=>{
   const c=$(k);
   c.querySelector('.n').oninput=e=>edit(k,'name',e.target.value);
-  c.querySelector('.s').oninput=e=>edit(k,'score',e.target.value);
+  c.querySelector('.s').oninput=e=>edit(k,'score',e.target.value.trim());
   c.querySelector('[type=file]').onchange=async e=>{
     const file=e.target.files[0];if(!file)return;
     try{
